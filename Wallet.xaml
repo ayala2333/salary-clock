@@ -1,0 +1,102 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="实时工资显示器" Width="390" Height="310" MinWidth="210" MinHeight="168"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI"
+        Foreground="{DynamicResource TextColor}" ResizeMode="CanResize">
+  <Window.Resources>
+    <Style TargetType="TextBlock">
+      <Setter Property="Effect" Value="{DynamicResource TextShadow}"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource TextColor}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="5,3"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Surface" CornerRadius="4" Background="#01000000" Padding="{TemplateBinding Padding}">
+              <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Effect="{DynamicResource TextShadow}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Surface" Property="Background" Value="#70000000"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Name="Surface">
+    <Viewbox Stretch="Uniform" Margin="5">
+      <Grid Width="380" Height="300" Background="Transparent">
+        <Grid Margin="14,8,14,10">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="34"/><RowDefinition Height="24"/>
+            <RowDefinition Height="25"/><RowDefinition Height="65"/>
+            <RowDefinition Height="12"/><RowDefinition Height="32"/>
+            <RowDefinition Height="22"/><RowDefinition Height="44"/>
+            <RowDefinition Height="24"/>
+          </Grid.RowDefinitions>
+          <TextBlock Text="工资时钟" FontSize="21" FontWeight="Bold" VerticalAlignment="Center"
+                     HorizontalAlignment="Left" Background="#01000000" Cursor="SizeAll" ToolTip="拖动移动窗口"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="Pin" ToolTip="切换窗口置顶"/>
+            <Button Name="SettingsButton" Content="设置" ToolTip="计薪设置"/>
+            <Button Name="MinimizeButton" Content="－" ToolTip="最小化" AutomationProperties.Name="最小化"/>
+            <Button Name="CloseButton" Content="×" ToolTip="关闭" AutomationProperties.Name="关闭"/>
+          </StackPanel>
+          <TextBlock Grid.Row="2" Text="今日已赚" FontSize="15"/>
+          <Button Grid.Row="2" Name="Mood" MaxWidth="215" HorizontalAlignment="Right"
+                  VerticalAlignment="Top" Foreground="{DynamicResource AccentColor}" FontSize="12">
+            <Button.Template>
+              <ControlTemplate TargetType="Button">
+                <Border x:Name="Chip" BorderBrush="{TemplateBinding Foreground}" BorderThickness="1"
+                        CornerRadius="10" Padding="8,1" Background="#01000000">
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="⌄" Margin="5,0,0,0"/>
+                    <Grid x:Name="MoodViewport" ClipToBounds="True">
+                      <TextBlock x:Name="StillMood" Text="{TemplateBinding Content}" TextTrimming="CharacterEllipsis"/>
+                      <Canvas IsHitTestVisible="False">
+                        <TextBlock x:Name="ScrollingMood" Text="{TemplateBinding Content}" Opacity="0"/>
+                      </Canvas>
+                    </Grid>
+                  </DockPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Chip" Property="Background" Value="#30888888"/>
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Button.Template>
+          </Button>
+          <Viewbox Grid.Row="3" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+            <TextBlock Name="Today" FontSize="46" FontWeight="Bold" Foreground="{DynamicResource AccentColor}" Effect="{DynamicResource AccentShadow}"/>
+          </Viewbox>
+          <Grid Grid.Row="4" Height="4">
+            <Border Background="{DynamicResource TextColor}" Opacity="0.28" CornerRadius="2"/>
+            <Border Name="Progress" Background="{DynamicResource AccentColor}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+              <Border.RenderTransform><ScaleTransform ScaleX="0"/></Border.RenderTransform>
+            </Border>
+          </Grid>
+          <TextBlock Grid.Row="5" Name="Status" FontSize="14" VerticalAlignment="Center"/>
+          <Grid Grid.Row="7">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="88"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <TextBlock Text="本月累计" FontSize="15" VerticalAlignment="Center"/>
+            <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+              <TextBlock Name="Month" FontSize="26" FontWeight="SemiBold"/>
+            </Viewbox>
+          </Grid>
+          <TextBlock Grid.Row="8" Name="Detail" FontSize="13" VerticalAlignment="Bottom"/>
+        </Grid>
+      </Grid>
+    </Viewbox>
+    <Border Name="Grip" Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+            Background="#01000000" Cursor="SizeNWSE" ToolTip="拖动调整大小">
+      <Path Data="M 6,18 L 18,6 M 12,18 L 18,12" Stroke="{DynamicResource TextColor}" StrokeThickness="2" Effect="{DynamicResource TextShadow}"/>
+    </Border>
+  </Grid>
+</Window>
